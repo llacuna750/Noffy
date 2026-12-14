@@ -1,0 +1,2611 @@
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+
+:root {
+  --primary-color: #f9fafb;
+  --colapsibleBar-color: #ffffff;
+  --main-blue-color: #2563eb;
+  --main-light-color: #ffffff;
+  --pending-color: #f3f4f6;
+  --text-dark: #2c3e50;
+  --bg-light: #f8f9fa;
+  --status-content-border: 1px solid #e0e0ee;
+  --pharagraph-status-color: #514e4f;
+  --action-control-hover-surface: rgb(107 114 128 / 6%);
+  --action-control-active-surface: rgb(107 114 128 / 10%);
+  --action-control-icon-hover-filter: brightness(1.08);
+  --action-card-hover-surface: #f7f8fa;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  margin: 0;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  justify-items: center;
+  background-color: var(--primary-color);
+  transition: grid-template-columns 320ms ease;
+}
+
+/* 
+  ----------------------------- collapsible-bar-cotainer -----------------------------
+*/
+
+.collapsible-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  position: sticky;
+  inset-block-start: 0;
+  block-size: 100dvh;
+  min-block-size: 100dvh;
+  box-sizing: border-box;
+  align-self: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  box-shadow:
+    rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
+    rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+  background-color: var(--colapsibleBar-color);
+}
+
+.title-app-hac {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 50px;
+}
+
+.title-app-hac .hamburger,
+.home-assTask-calender div {
+  padding: 15px;
+}
+
+.home-assTask-calender > .sidebar-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-assTask-calender > .sidebar-signout {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sidebar-signout svg {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+.admin-link svg {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+.home-assTask-calender > .sidebar-profile-link {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sidebar-profile-link svg {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+.sidebar-profile-link:focus-visible {
+  outline: 2px solid var(--main-blue-color);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+#admin-link[hidden] {
+  display: none;
+}
+
+.sidebar-signout-status:empty {
+  display: none;
+}
+
+.sidebar-signout-status {
+  max-width: 220px;
+  margin: 0;
+  padding-inline: 15px;
+  color: var(--pharagraph-status-color);
+  font-size: 0.85rem;
+}
+
+.container-toggle-hide {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  justify-items: center;
+  background-color: var(--primary-color);
+  transition: grid-template-columns 320ms ease;
+}
+
+.collapsible-bar .hamburger {
+  display: flex;
+  justify-content: space-between;
+  gap: 65px;
+  font-size: x-small;
+  transition: gap 320ms ease;
+}
+
+.sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.hamburger div {
+  display: flex;
+  gap: 11px;
+}
+
+.hamburger > div,
+.home-assTask-calender p {
+  max-width: 220px;
+  min-width: 0;
+  overflow: hidden;
+  transition:
+    max-width 320ms ease,
+    opacity 200ms ease,
+    transform 320ms ease,
+    visibility 0s linear;
+}
+
+.home-assTask-calender p {
+  max-width: 160px;
+  white-space: nowrap;
+}
+
+.hamburger > div.hide-hamburger-menu,
+.home-assTask-calender p.hide-hamburger-menu {
+  max-width: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-8px);
+  visibility: hidden;
+  transition:
+    max-width 320ms ease,
+    opacity 200ms ease,
+    transform 320ms ease,
+    visibility 0s linear 320ms;
+}
+
+.container-toggle-hide .collapsible-bar .hamburger {
+  gap: 0;
+}
+
+.container-toggle-hide .home-assTask-calender div {
+  gap: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container,
+  .collapsible-bar .hamburger,
+  .home-assTask-calender div,
+  .hamburger > div,
+  .home-assTask-calender p,
+  .hamburger > div.hide-hamburger-menu,
+  .home-assTask-calender p.hide-hamburger-menu {
+    transition-duration: 0.01ms;
+  }
+}
+
+.collapsible-bar div {
+  cursor: pointer;
+}
+.collapsible-bar img {
+  width: 34px;
+  height: auto;
+}
+
+.AssignmentTask {
+  background-position: right;
+}
+
+.collapsible-bar .home-assTask-calender {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  width: 100%;
+}
+
+.home-assTask-calender div {
+  display: flex;
+  gap: 20px;
+  height: 20px;
+  align-items: center;
+  transition:
+    gap 320ms ease,
+    transform 500ms;
+  /* background-color: #eff6ff; */
+}
+
+.home-assTask-calender .dashboardIcon {
+  background-color: #eff6ff;
+  border-radius: 10px;
+}
+
+.AssignmentTask img {
+  width: 32px;
+}
+
+/* 
+  ----------------------------- Dashboard-container -----------------------------
+*/
+
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-inline-size: 0;
+  padding: 2em 3em;
+  box-sizing: border-box;
+  gap: 32px;
+}
+
+.dashboard-view {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.dashboard-view[hidden] {
+  display: none;
+}
+
+.dashboard-header,
+.stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* margin: 15px 25px; */
+}
+
+.dashboard-header > .dashboard-text {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+}
+
+#dashboard-welcome {
+  min-block-size: 1.2em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-header div {
+  cursor: pointer;
+}
+
+/* 
+  ----------------------------- Dashboard & Add Buttons -----------------------------
+*/
+
+.dashboard-text p,
+.dashboard-text h1 {
+  font-weight: 650;
+  font-size: 30px;
+  padding: 0;
+  margin: 0;
+  color: var(--main-blue-color);
+}
+
+.add-buttons {
+  display: flex;
+  row-gap: 8px;
+}
+
+.add-buttons div {
+  display: flex;
+  width: 150px;
+}
+
+.add-buttons img {
+  width: 20px;
+  height: auto;
+}
+
+.add-buttons p {
+  font-size: small;
+}
+
+.add-buttons div {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin: 5px;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+}
+
+.add-subject {
+  background-color: #ffffff;
+  color: #2563eb;
+}
+
+.add-buttons > .add-subject {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 150px;
+  margin: 5px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--status-content-border);
+  border-radius: 10px;
+  box-shadow: rgba(0, 0, 0, 0.05) 0 0 0 1px;
+  font: inherit;
+  font-size: small;
+  cursor: pointer;
+}
+
+.add-subject:focus-visible {
+  outline: 2px solid var(--main-blue-color);
+  outline-offset: 3px;
+}
+
+.add-assignment {
+  background-color: #2563eb;
+  color: white;
+}
+
+.add-buttons > .add-assignment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 150px;
+  margin: 5px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  box-shadow: rgba(0, 0, 0, 0.05) 0 0 0 1px;
+  font: inherit;
+  font-size: small;
+  cursor: pointer;
+}
+
+.add-assignment:focus-visible {
+  outline: 2px solid var(--main-blue-color);
+  outline-offset: 3px;
+}
+
+/* 
+  ----------------------------- Stats-container -----------------------------
+*/
+.stats div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+
+  width: auto;
+  min-inline-size: 0;
+  padding: 35px;
+
+  border: var(--status-content-border);
+  border-radius: 20px;
+
+  background-color: var(--main-light-color);
+  box-sizing: border-box;
+
+  /* Base font size */
+  --base-size: 14px;
+
+  /* Smooth transition */
+  transition: all 0.2s ease;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+
+/* Reset paragraph spacing */
+.stats p {
+  margin: 0;
+}
+
+/* Label */
+.stats p:first-child {
+  font-size: calc(var(--base-size) * 0.9);
+  color: #777;
+}
+
+/* Metric */
+.stats p:last-child {
+  font-size: calc(var(--base-size) * 1.8);
+  font-weight: 600;
+  color: #222;
+}
+
+/* 
+  ----------------------------- status-assignment-container -----------------------------
+*/
+
+.status-assignment-container .view-All {
+  justify-content: flex-end;
+  display: flex;
+  cursor: pointer;
+}
+
+.status-assignment-container .view-All a {
+  color: var(--main-blue-color);
+  text-decoration: none;
+}
+
+.status-assignment-container .view-All a:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--main-blue-color);
+  outline-offset: 3px;
+}
+
+.status-assignment-container p {
+  color: var(--main-blue-color);
+}
+
+.sample-data {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: var(--status-content-border);
+  background-color: var(--main-light-color);
+  border-radius: 20px;
+  padding: 1.3rem;
+}
+
+.sample-data[data-assignment-card] {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  grid-template-areas: "info side";
+  align-items: stretch;
+  column-gap: 1.25rem;
+  row-gap: 0.75rem;
+  padding: clamp(1rem, 2vw, 1.3rem);
+  border-radius: 20px;
+}
+
+.sample-data[data-assignment-card][data-assignment-status="completed"] {
+  cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+@media (hover: hover) {
+  .sample-data[data-assignment-card][data-assignment-status="completed"]:hover {
+    border-color: rgb(37 99 235 / 35%);
+    box-shadow: 0 0.35rem 1.1rem rgb(31 41 55 / 8%);
+  }
+}
+
+.sample-data[data-assignment-card][data-assignment-status="completed"]:focus-within {
+  border-color: rgb(37 99 235 / 35%);
+}
+
+.assignment-details-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.assignment-details-trigger:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid var(--main-blue-color);
+  outline-offset: 3px;
+}
+
+.assignment-list {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+  container: assignment-list / inline-size;
+}
+
+.status-assignment-container .assignment-empty-state {
+  margin: 0;
+  color: var(--pharagraph-status-color);
+  text-align: center;
+}
+
+.info-status {
+  display: flex;
+  justify-content: space-between;
+}
+
+.sample-data[data-assignment-card] > .info-status {
+  grid-area: info;
+  align-self: center;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+}
+
+.logo-status,
+.sub-img-tAss-ins-due {
+  display: flex;
+  align-items: center;
+}
+
+.sub-img-tAss-ins-due {
+  gap: 17px;
+}
+
+.sample-data[data-assignment-card] .sub-img-tAss-ins-due {
+  min-width: 0;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.assignment-card-copy {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  line-height: 1.4;
+}
+
+.assignment-card-heading {
+  display: flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+}
+
+.assignment-card-heading .subject-title-assignment {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-dark);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.assignment-task-type-badge {
+  display: inline-flex;
+  max-inline-size: 100%;
+  flex: 0 1 auto;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  overflow-wrap: anywhere;
+  border: 1px solid color-mix(in srgb, var(--main-blue-color) 28%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--main-blue-color) 8%, var(--main-light-color));
+  color: var(--main-blue-color);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.assignment-card-copy .instructor,
+.assignment-card-copy .due-date {
+  color: var(--pharagraph-status-color);
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.assignment-card-copy .due-date {
+  margin-block-start: 0.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.assignment-card-copy > .assignment-countdown {
+  margin-block-start: 0.05rem;
+}
+
+.sample-data[data-assignment-card]
+  .assignment-card-copy
+  > .assignment-countdown {
+  margin-block-end: 0;
+}
+
+.assignment-side-actions {
+  grid-area: side;
+  align-self: center;
+  display: flex;
+  inline-size: max-content;
+  min-inline-size: max-content;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.assignment-side-actions .logo-status {
+  display: flex;
+  inline-size: max-content;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.sub-img-tAss-ins-due > div {
+  min-inline-size: 0;
+}
+
+.sub-img-tAss-ins-due img {
+  width: 50px;
+  border-radius: 26px;
+}
+
+.sub-img-tAss-ins-due img.assignment-profile-logo {
+  box-sizing: border-box;
+  width: 50px;
+  height: 50px;
+  flex: 0 0 50px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.logo-status {
+  gap: 39px;
+}
+
+.logo-status .clock-icon-pending {
+  display: flex;
+  background-color: var(--pending-color);
+  align-items: center;
+  padding: 10px 15px;
+  border-radius: 17px;
+  gap: 7px;
+}
+
+.clock-icon-pending[data-status="in_progress"] {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.clock-icon-pending[data-status="completed"] {
+  background-color: #ecfdf5;
+  color: #059669;
+}
+
+.clock-icon-pending[data-status="in_progress"] p,
+.clock-icon-pending[data-status="completed"] p {
+  color: inherit;
+}
+
+.clock-icon-pending img {
+  width: 21px;
+}
+
+.status-effect div {
+  font-size: 11px;
+}
+
+.status-effect[hidden] {
+  display: none;
+}
+
+.sample-data p,
+h5 {
+  margin: 0;
+}
+
+.sample-data p {
+  color: var(--pharagraph-status-color);
+  font-weight: 350;
+}
+
+/*
+From Uiverse.io by necatimertmetin - https://uiverse.io/necatimertmetin/quiet-bulldog-16
+MIT License, Copyright (c) necatimertmetin (Mert Metin)
+*/
+.z {
+  position: absolute;
+  left: 6px;
+  top: 64px;
+  font-size: 25px;
+  opacity: 0;
+  animation: none;
+  transform: translate(0, 0) rotate(0deg);
+  transition: opacity 160ms ease;
+}
+@keyframes swayUpToRight {
+  /* Start at the anchor origin, upright, and fully visible before drifting */
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  /* Drift 40px right and 50px up while tilting 30deg and fading out */
+  100% {
+    transform: translate(62px, -71px) rotate(32deg);
+    opacity: 0;
+  }
+}
+
+.assignment-side-actions .status-effect {
+  position: static;
+  width: 3rem;
+  height: 2.75rem;
+  flex: 0 0 3rem;
+  overflow: visible;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.assignment-side-actions .sleep-animation {
+  position: relative;
+  width: 88px;
+  height: 104px;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.assignment-side-actions .sleep-animation-positioner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 88px;
+  height: 104px;
+  transform: translate3d(var(--sleep-x, 0px), var(--sleep-y, 0px), 0);
+  z-index: 1;
+  pointer-events: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.assignment-side-actions .z {
+  color: #8b97a9;
+  font-size: 20px;
+  line-height: 1;
+}
+
+@media (hover: hover) {
+  .sample-data[data-assignment-card][data-assignment-status="pending"]:hover
+    .assignment-side-actions
+    .status-effect:not([hidden]) {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sample-data[data-assignment-card][data-assignment-status="pending"]:hover
+    .assignment-side-actions
+    .z-1 {
+    animation: swayUpToRight 2s ease-out infinite;
+  }
+
+  .sample-data[data-assignment-card][data-assignment-status="pending"]:hover
+    .assignment-side-actions
+    .z-2 {
+    animation: swayUpToRight 2s ease-out 0.5s infinite;
+  }
+
+  .sample-data[data-assignment-card][data-assignment-status="pending"]:hover
+    .assignment-side-actions
+    .z-3 {
+    animation: swayUpToRight 2s ease-out 1s infinite;
+  }
+
+  .sample-data[data-assignment-card][data-assignment-status="pending"]:hover
+    .assignment-side-actions
+    .z-4 {
+    animation: swayUpToRight 2s ease-out 1.5s infinite;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  .sample-data[data-assignment-card][data-assignment-status="pending"]:hover
+    .assignment-side-actions
+    .z-1 {
+    opacity: 0.8;
+  }
+
+  .assignment-side-actions .z {
+    transition: none;
+  }
+}
+
+/*                        Start Action css                           */
+.start-action {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Icon container */
+.start-action > div,
+.start-action > .assignment-action-button,
+.start-action > .assignment-start-button {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.start-action > .assignment-action-button,
+.start-action > .assignment-start-button {
+  box-sizing: border-box;
+  flex: 0 0 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--main-blue-color);
+  font: inherit;
+  transition: background-color 140ms ease;
+}
+
+.start-action > .assignment-action-button:not(.assignment-action-button--complete):not(.assignment-action-button--cancel):focus-visible,
+.start-action > .assignment-start-button:focus-visible {
+  background-color: var(--action-control-hover-surface);
+  outline: 2px solid var(--main-blue-color);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .start-action > .assignment-action-button:not(.assignment-action-button--complete):not(.assignment-action-button--cancel):hover:not(:disabled),
+  .start-action > .assignment-start-button:hover:not(:disabled) {
+    background-color: var(--action-control-hover-surface);
+  }
+}
+
+.start-action > .assignment-action-button:not(.assignment-action-button--complete):not(.assignment-action-button--cancel):not(:disabled):active,
+.start-action > .assignment-start-button:not(:disabled):active {
+  background-color: var(--action-control-active-surface);
+}
+
+.start-action > .assignment-action-button img,
+.start-action > .assignment-start-button img {
+  transition: filter 140ms ease;
+}
+
+.start-action > .assignment-action-button:not(:disabled):is(:hover, :focus-visible, :active) img,
+.start-action > .assignment-start-button:not(:disabled):is(:hover, :focus-visible, :active) img {
+  filter: var(--action-control-icon-hover-filter);
+}
+
+.start-action > .assignment-action-button:disabled,
+.start-action > .assignment-start-button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.start-action > .assignment-action-button--complete,
+.start-action > .assignment-action-button--cancel {
+  background: #fef3c7;
+}
+
+.start-action > .assignment-action-button--complete:focus-visible,
+.start-action > .assignment-action-button--cancel:focus-visible {
+  outline: 2px solid var(--main-blue-color);
+  outline-offset: 2px;
+}
+
+.start-action > .assignment-action-button--complete:not(:disabled):is(:hover, :focus-visible),
+.start-action > .assignment-action-button--cancel:not(:disabled):is(:hover, :focus-visible) {
+  background-image: linear-gradient(var(--action-control-hover-surface), var(--action-control-hover-surface));
+}
+
+.start-action > .assignment-action-button--complete:not(:disabled):active,
+.start-action > .assignment-action-button--cancel:not(:disabled):active {
+  background-image: linear-gradient(var(--action-control-active-surface), var(--action-control-active-surface));
+}
+
+.start-action > .assignment-action-button--complete img,
+.start-action > .assignment-action-button--cancel img {
+  width: 22px;
+}
+
+.start-action [data-stana-effect] {
+  color: var(--main-blue-color);
+}
+
+/* Icon image */
+.start-action img {
+  width: 25px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+@container assignment-list (max-width: 40rem) {
+  .sample-data[data-assignment-card] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "info"
+      "side";
+    column-gap: 0;
+  }
+
+  .sample-data[data-assignment-card] > .assignment-side-actions {
+    inline-size: 100%;
+    min-inline-size: 0;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+}
+
+.subject-dialog {
+  box-sizing: border-box;
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: min(90dvh, 48rem);
+  margin: auto;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: var(--status-content-border);
+  border-radius: 16px;
+  background: var(--main-light-color);
+  color: var(--text-dark);
+  box-shadow: 0 1.5rem 4rem rgb(17 24 39 / 24%);
+}
+
+.assignment-dialog {
+  inline-size: min(44rem, calc(100dvw - 2rem));
+  max-block-size: min(92dvh, 52rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.subject-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(44 62 80 / 52%);
+  backdrop-filter: blur(2px);
+}
+
+.subject-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.delete-confirmation {
+  position: fixed;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  inset: 0;
+  padding: 1rem;
+  background: rgb(15 23 42 / 58%);
+  backdrop-filter: blur(2px);
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+
+.delete-confirmation[hidden] {
+  display: none;
+}
+
+.delete-confirmation-panel {
+  box-sizing: border-box;
+  width: min(28rem, 100%);
+  max-height: min(90dvh, 48rem);
+  padding: 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  border: var(--status-content-border);
+  border-radius: 16px;
+  background: var(--main-light-color);
+  color: var(--text-dark);
+  box-shadow: 0 1.5rem 4rem rgb(17 24 39 / 30%);
+}
+
+.delete-confirmation-panel:focus {
+  outline: none;
+}
+
+.delete-confirmation-panel h2 {
+  margin: 0 0 0.7rem;
+  color: var(--text-dark);
+  font-size: 1.2rem;
+}
+
+.delete-confirmation-panel > p:not(.delete-confirmation-error) {
+  margin: 0;
+  color: var(--pharagraph-status-color);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.delete-confirmation-error:not(:empty) {
+  margin: 0.75rem 0 0;
+  color: #b42318;
+  font-size: 0.86rem;
+}
+
+.delete-confirmation-submit {
+  background: #b42318;
+  color: #fff;
+}
+
+.delete-confirmation-submit:hover:not(:disabled) {
+  background: #912018;
+}
+
+.delete-confirmation-actions button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+:root[data-theme="dark"] .delete-confirmation-error:not(:empty) {
+  color: #fca5a5;
+}
+
+.subject-dialog[open] {
+  animation: subject-dialog-enter 180ms ease-out both;
+}
+
+.subject-dialog-form {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 1.5rem;
+}
+
+.profile-dialog {
+  width: min(36rem, calc(100dvw - 2rem));
+}
+
+.profile-dialog-content {
+  padding: clamp(1rem, 4vw, 1.5rem);
+}
+
+.profile-dialog-header h1 {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: 1.35rem;
+}
+
+.profile-section-heading {
+  margin: 0 0 0.8rem;
+  color: var(--text-dark);
+  font-size: 1rem;
+}
+
+.profile-details {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.profile-details > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.4fr) minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.8rem 0.9rem;
+  border: var(--status-content-border);
+  border-radius: 10px;
+  background: var(--bg-light);
+}
+
+.profile-details dt {
+  color: var(--pharagraph-status-color);
+  font-size: 0.85rem;
+}
+
+.profile-details dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--text-dark);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.profile-dialog .profile-password-form {
+  margin-block-start: 1.25rem;
+  padding: 1.25rem 0 0;
+  border-block-start: var(--status-content-border);
+}
+
+.profile-password-help {
+  margin: -0.35rem 0 1.1rem;
+  color: var(--pharagraph-status-color);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.profile-dialog .subject-dialog-status[data-tone="success"] {
+  color: #166534;
+}
+
+.profile-dialog .subject-dialog-status[data-tone="error"] {
+  color: #b91c1c;
+}
+
+.assignment-dialog .subject-dialog-form {
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+}
+
+.assignment-dialog .subject-dialog-header {
+  margin-block-end: 0.1rem;
+  padding-block-end: 1rem;
+  border-block-end: var(--status-content-border);
+}
+
+.assignment-dialog .subject-dialog-header h2 {
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.assignment-dialog .assignment-dialog-description {
+  max-inline-size: 34rem;
+  margin-block-start: 0.45rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.assignment-dialog .subject-field:not([hidden]):not(.assignment-reminder-slot) {
+  margin: 0;
+  padding: 1rem;
+  border: var(--status-content-border);
+  border-radius: 12px;
+  background: var(--bg-light);
+}
+
+.assignment-dialog .subject-field > label {
+  font-size: 0.9rem;
+}
+
+.assignment-dialog .subject-dialog-form input:not([type="file"]):not([type="radio"]),
+.assignment-dialog .subject-dialog-form select {
+  min-height: 48px;
+  border-radius: 10px;
+}
+
+.assignment-dialog .assignment-reminder-field {
+  gap: 0.85rem;
+  padding: 1rem;
+  border: var(--status-content-border);
+  background: var(--bg-light);
+}
+
+.assignment-dialog .assignment-reminder-field > legend {
+  font-size: 0.92rem;
+}
+
+.assignment-dialog .assignment-task-type {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.assignment-dialog .assignment-task-type > legend {
+  padding-inline: 0.2rem;
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.assignment-task-type-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-block-start: 0.35rem;
+}
+
+.assignment-task-type-option {
+  display: flex;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.7rem;
+  border: var(--status-content-border);
+  border-radius: 9px;
+  background: var(--main-light-color);
+  color: var(--text-dark);
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.assignment-task-type-option:hover {
+  border-color: color-mix(in srgb, var(--main-blue-color) 45%, transparent);
+}
+
+.assignment-task-type-option:has(input:checked) {
+  border-color: var(--main-blue-color);
+  background: color-mix(in srgb, var(--main-blue-color) 8%, var(--main-light-color));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--main-blue-color) 30%, transparent);
+}
+
+.assignment-task-type-option input[type="radio"] {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 1rem;
+  min-height: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--main-blue-color);
+  cursor: pointer;
+}
+
+.assignment-task-type-option input[type="radio"]:focus-visible {
+  outline: 2px solid var(--main-blue-color);
+  outline-offset: 3px;
+}
+
+.assignment-custom-task-type {
+  display: grid;
+  gap: 0.4rem;
+  margin-block-start: 0.75rem;
+}
+
+.assignment-custom-task-type[hidden] {
+  display: none;
+}
+
+.assignment-dialog .assignment-reminder-count {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.assignment-dialog .assignment-reminder-count > legend {
+  margin-block-end: 0.25rem;
+}
+
+.assignment-dialog .assignment-reminder-count-options {
+  gap: 0.45rem 0.55rem;
+  margin-block-start: 0.35rem;
+}
+
+.assignment-dialog .assignment-reminder-count-option {
+  padding-inline: 0.7rem;
+  border: var(--status-content-border);
+  border-radius: 9px;
+  background: var(--main-light-color);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.assignment-dialog .assignment-reminder-count-option:has(input:checked) {
+  border-color: var(--main-blue-color);
+  background: color-mix(in srgb, var(--main-blue-color) 8%, var(--main-light-color));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--main-blue-color) 30%, transparent);
+}
+
+.assignment-dialog .assignment-reminder-slots {
+  gap: 0.7rem;
+  margin-block-start: 0.1rem;
+}
+
+.assignment-dialog .assignment-reminder-slot {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.95rem 1rem;
+  border: var(--status-content-border);
+  border-radius: 10px;
+  background: var(--main-light-color);
+}
+
+.assignment-dialog .assignment-reminder-deadline {
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  background: var(--bg-light);
+}
+
+.assignment-dialog .assignment-reminder-presets {
+  gap: 0.45rem;
+}
+
+.assignment-dialog .assignment-reminder-presets button {
+  border-radius: 9px;
+  background: var(--bg-light);
+  transition: filter 140ms ease;
+}
+
+.assignment-dialog .assignment-reminder-presets button:hover {
+  filter: brightness(1.04);
+}
+
+.assignment-dialog .assignment-reminder-warning {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid color-mix(in srgb, #b42318 30%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, #b42318 8%, var(--main-light-color));
+}
+
+.assignment-dialog .subject-dialog-status {
+  margin: 0;
+}
+
+.assignment-dialog .subject-dialog-actions {
+  margin-block-start: 0.1rem;
+  padding-block-start: 0.95rem;
+  border-block-start: var(--status-content-border);
+}
+
+.assignment-dialog .subject-dialog-actions button {
+  min-height: 48px;
+  transition: filter 140ms ease;
+}
+
+.assignment-dialog .subject-dialog-actions button:is(:hover, :focus-visible):not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.assignment-details-content {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1.5rem;
+}
+
+.assignment-details-list {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.assignment-details-item {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.8fr) minmax(0, 1.2fr);
+  gap: 0.8rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--status-content-border);
+}
+
+.assignment-details-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.assignment-details-item dt {
+  color: var(--pharagraph-status-color);
+  font-size: 0.88rem;
+}
+
+.assignment-details-item dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--text-dark);
+  font-size: 0.92rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sample-data[data-assignment-card][data-assignment-status="completed"] {
+    transition: none;
+  }
+}
+
+@media (max-width: 34rem) {
+  .assignment-details-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+}
+
+.subject-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.subject-dialog-header h2 {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: 1.25rem;
+}
+
+.assignment-dialog-description {
+  margin: 0.25rem 0 0;
+  color: var(--pharagraph-status-color);
+  font-size: 0.8rem;
+}
+
+.assignment-date-help {
+  color: var(--pharagraph-status-color);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.assignment-reminder-field {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--status-content-border);
+  border-radius: 10px;
+}
+
+.assignment-reminder-field > legend {
+  padding-inline: 0.35rem;
+  color: var(--text-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.assignment-reminder-count {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.assignment-reminder-count > legend,
+.assignment-reminder-slot > legend {
+  padding-inline: 0.25rem;
+  color: var(--text-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.assignment-reminder-count-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+}
+
+.assignment-reminder-count-option {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-dark);
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.assignment-reminder-count-option input[type="radio"] {
+  width: auto;
+  min-width: 1rem;
+  min-height: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--main-blue-color);
+  cursor: pointer;
+}
+
+.assignment-reminder-count-option input[type="radio"]:focus-visible {
+  outline: 2px solid var(--main-blue-color);
+  outline-offset: 3px;
+}
+
+.assignment-reminder-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.assignment-reminder-slot {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0.7rem;
+  border: 1px solid var(--status-content-border);
+  border-radius: 9px;
+}
+
+.assignment-reminder-slot > legend {
+  font-weight: 700;
+}
+
+.assignment-reminder-slot[hidden] {
+  display: none;
+}
+
+@supports not (accent-color: var(--main-blue-color)) {
+  .assignment-reminder-count-option {
+    position: relative;
+    padding-inline-start: 1.55rem;
+  }
+
+  .assignment-reminder-count-option input[type="radio"] {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .assignment-reminder-count-option input[type="radio"] + span::before {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 50%;
+    width: 1.05rem;
+    height: 1.05rem;
+    border: 2px solid #767676;
+    border-radius: 50%;
+    background: var(--bg-light);
+    content: "";
+    transform: translateY(-50%);
+  }
+
+  .assignment-reminder-count-option input[type="radio"]:checked + span::before {
+    border-color: var(--main-blue-color);
+    background: var(--main-blue-color);
+  }
+
+  .assignment-reminder-count-option input[type="radio"]:checked + span::after {
+    position: absolute;
+    inset-inline-start: 0.34rem;
+    top: 50%;
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: #fff;
+    content: "";
+    transform: translateY(-50%);
+  }
+
+  .assignment-reminder-count-option input[type="radio"]:focus-visible + span::before {
+    outline: 2px solid var(--text-dark);
+    outline-offset: 2px;
+  }
+}
+
+.assignment-reminder-deadline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.4rem;
+  margin: 0;
+  color: var(--pharagraph-status-color);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.assignment-reminder-deadline strong {
+  color: var(--text-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.assignment-reminder-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.assignment-reminder-presets button {
+  min-height: 44px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--status-content-border);
+  border-radius: 8px;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: filter 140ms ease;
+}
+
+.assignment-reminder-presets button:hover {
+  filter: brightness(1.04);
+}
+
+.assignment-reminder-presets button:focus-visible {
+  outline: 2px solid var(--main-blue-color);
+  outline-offset: 2px;
+}
+
+.assignment-reminder-warning {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.sample-data p.assignment-countdown,
+.assignment-countdown-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.25rem 0 0;
+  color: #41658f;
+  font-size: 0.76rem;
+  font-weight: 450;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.sample-data p.assignment-countdown,
+.assignment-countdown-preview {
+  transition: color 180ms ease;
+}
+
+.sample-data p.assignment-countdown {
+  min-block-size: 1.4em;
+}
+
+.sample-data p.assignment-time-spent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.1rem 0 0;
+  color: #41658f;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.assignment-time-spent[hidden] {
+  display: none;
+}
+
+.assignment-time-spent [data-activity-timer-label] {
+  font-weight: 500;
+}
+
+.assignment-time-spent [data-activity-start-label] {
+  margin-inline-start: 0.5rem;
+  font-weight: 500;
+}
+
+.assignment-time-spent [data-activity-timer-value] {
+  font-weight: 450;
+}
+
+.assignment-time-spent [data-activity-start-value] {
+  font-weight: 450;
+}
+
+.assignment-countdown-label {
+  font-weight: 500;
+}
+
+.assignment-countdown[data-countdown-state="overdue"] .assignment-countdown-label {
+  font-weight: 700;
+}
+
+.assignment-countdown-value {
+  font-weight: 450;
+}
+
+.sample-data[data-assignment-card]:not([data-assignment-status="completed"])
+  .assignment-countdown[data-countdown-state="urgent"],
+.sample-data[data-assignment-card]:not([data-assignment-status="completed"])
+  .assignment-countdown[data-countdown-state="overdue"],
+.assignment-countdown-preview[data-countdown-state="urgent"],
+.assignment-countdown-preview[data-countdown-state="overdue"] {
+  color: #b42318;
+}
+
+.assignment-countdown[data-countdown-state="invalid"] {
+  color: var(--pharagraph-status-color);
+}
+
+.assignment-countdown-preview {
+  box-sizing: border-box;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  background: #eff6ff;
+}
+
+.assignment-countdown-preview[hidden] {
+  display: none;
+}
+
+.subject-dialog-close {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: var(--bg-light);
+  color: var(--pharagraph-status-color);
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.subject-dialog-close:hover {
+  background: #e8eefc;
+  color: var(--main-blue-color);
+}
+
+.subject-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.subject-field[hidden] {
+  display: none;
+}
+
+.subject-field > label {
+  color: var(--text-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.subject-field-label {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.subject-field-label span {
+  color: var(--pharagraph-status-color);
+  font-weight: 400;
+}
+
+.subject-dialog-form input:not([type="file"]):not([type="radio"]),
+.subject-dialog-form select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: var(--status-content-border);
+  border-radius: 9px;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.subject-dialog-form select {
+  cursor: pointer;
+}
+
+.subject-dialog-form input:not([type="file"]):not([type="radio"]):focus-visible,
+.subject-dialog-form select:focus-visible {
+  outline: 2px solid var(--main-blue-color);
+  outline-offset: 1px;
+}
+
+.subject-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.subject-file-input:focus-visible + .subject-upload {
+  outline: 2px solid var(--main-blue-color);
+  outline-offset: 2px;
+}
+
+.subject-upload {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 108px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.subject-upload:hover {
+  border-color: var(--main-blue-color);
+  background: #f1f5ff;
+}
+
+.subject-upload-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #eaf1ff;
+  color: var(--main-blue-color);
+}
+
+.subject-upload-icon[hidden] {
+  display: none;
+}
+
+.subject-upload-icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.subject-upload-title {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.subject-upload-help {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--pharagraph-status-color);
+  font-size: 0.73rem;
+}
+
+.subject-logo-preview {
+  width: 3.25rem;
+  height: 3.25rem;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.subject-logo-preview[hidden] {
+  display: none;
+}
+
+.subject-field-error {
+  color: #dc2626;
+  font-size: 0.8rem;
+}
+
+.subject-field-error:empty,
+.subject-dialog-status:empty,
+.subject-feedback:empty,
+.assignment-feedback:empty {
+  display: none;
+}
+
+.subject-dialog-status,
+.subject-feedback,
+.assignment-feedback {
+  color: var(--pharagraph-status-color);
+  font-size: 0.85rem;
+}
+
+.notification-toast {
+  position: fixed;
+  z-index: 2200;
+  inset: 1rem 1rem auto auto;
+  box-sizing: border-box;
+  display: none;
+  width: min(27rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0.85rem 0.9rem 0.85rem 1rem;
+  overflow: auto;
+  border: 1px solid #d8e1ed;
+  border-radius: 12px;
+  background: var(--main-light-color);
+  color: var(--text-dark);
+  box-shadow: 0 0.75rem 2rem rgb(15 23 42 / 18%);
+}
+
+.notification-toast[data-visible="true"],
+.notification-toast:popover-open {
+  display: flex;
+}
+
+.notification-toast[data-tone="success"] {
+  border-color: #a7f3d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.notification-toast[data-tone="error"] {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.notification-toast-message {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.notification-toast-close {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.notification-toast-close:hover {
+  background: rgb(127 127 127 / 12%);
+}
+
+.notification-toast-close:focus-visible {
+  outline: 2px solid var(--main-blue-color);
+  outline-offset: 2px;
+}
+
+.notification-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.subject-dialog-actions {
+  box-sizing: border-box;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 1.1rem;
+}
+
+.subject-dialog-actions button {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    filter 140ms ease,
+    transform 150ms ease;
+}
+
+.subject-dialog-actions button:focus-visible {
+  outline: 2px solid var(--main-blue-color);
+  outline-offset: 2px;
+}
+
+.subject-dialog-actions button:active {
+  transform: scale(0.99);
+}
+
+.subject-cancel {
+  background: #f3f4f6;
+  color: var(--text-dark);
+}
+
+.subject-cancel:hover {
+  filter: brightness(1.04);
+}
+
+.subject-save {
+  background: var(--main-blue-color);
+  color: #ffffff;
+}
+
+.subject-save:hover {
+  filter: brightness(1.04);
+}
+
+.subject-save:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.subjects-section h2 {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: 1.1rem;
+  padding: 1rem;
+}
+
+.subjects-section[hidden] {
+  display: none;
+}
+
+.subject-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
+}
+
+.subject-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 4.75rem;
+  overflow: hidden;
+  align-items: center;
+  padding: 0.9rem 1rem;
+  border: var(--status-content-border);
+  border-radius: 12px;
+  background: var(--main-light-color);
+  transition: background-color 140ms ease;
+}
+
+.subject-card-main {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 0.8rem;
+  padding-inline-end: 2rem;
+  transition: opacity 140ms ease;
+}
+
+.subject-card-actions {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  box-sizing: border-box;
+  width: min(17rem, calc(100% - 2rem));
+  grid-template-columns: repeat(2, minmax(0, 8rem));
+  justify-content: center;
+  align-items: center;
+  gap: 0.65rem;
+  margin: auto;
+  padding: 0.5rem;
+  border-radius: inherit;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 140ms ease,
+    visibility 0s linear 140ms;
+}
+
+.subject-card:focus-visible {
+  outline: 2px solid var(--main-blue-color);
+  outline-offset: 2px;
+}
+
+.subject-card[data-actions-open="true"] {
+  background-color: var(--action-card-hover-surface);
+}
+
+.subject-card:focus-within .subject-card-main,
+.subject-card[data-actions-open="true"] .subject-card-main {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.subject-card:focus-within {
+  background-color: var(--action-card-hover-surface);
+}
+
+.subject-card:focus-within .subject-card-actions,
+.subject-card[data-actions-open="true"] .subject-card-actions {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .subject-card:hover {
+    background-color: var(--action-card-hover-surface);
+  }
+
+  .subject-card:hover .subject-card-main {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .subject-card:hover .subject-card-actions {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+
+@media (hover: none) {
+  .subject-card:focus-within .subject-card-main,
+  .subject-card[data-actions-open="true"] .subject-card-main {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.subject-action-button {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-width: 0;
+  width: 100%;
+  min-height: 2.5rem;
+  place-items: center;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--main-blue-color);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.subject-action-button::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4.375rem;
+  height: 4.375rem;
+  margin: -2.1875rem 0 0 -2.1875rem;
+  border: 2px solid rgb(var(--radomir-color, 111 148 182) / 0.8);
+  border-radius: 50%;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.4);
+  z-index: -1;
+}
+
+.subject-action-edit {
+  --radomir-color: 111 148 182;
+}
+
+.subject-action-delete {
+  --radomir-color: 185 28 28;
+}
+
+@keyframes subject-action-radomir {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  15% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .subject-action-button.is-radomir-click::after {
+    animation: subject-action-radomir 500ms ease-out forwards;
+  }
+}
+
+.subject-action-delete {
+  border-color: #fecaca;
+  background: #fff1f2;
+  color: #b91c1c;
+}
+
+.subject-action-edit:hover,
+.subject-action-edit:focus-visible {
+  background-color: #1d4ed8;
+}
+
+.subject-action-delete:hover,
+.subject-action-delete:focus-visible {
+  background-color: #fee2e2;
+}
+
+.subject-action-button:focus-visible {
+  outline: 2px solid var(--main-blue-color);
+  outline-offset: 2px;
+}
+
+.subject-action-button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.subject-card img,
+.subject-card-placeholder {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #eaf1ff;
+  color: var(--main-blue-color);
+  object-fit: cover;
+}
+
+.subject-card-copy {
+  min-width: 0;
+}
+
+.subject-card-copy h3,
+.subject-card-copy p {
+  overflow: hidden;
+  margin: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subject-card-copy h3 {
+  color: var(--text-dark);
+  font-size: 0.9rem;
+}
+
+.subject-card-copy p {
+  margin-top: 0.2rem;
+  color: var(--pharagraph-status-color);
+  font-size: 0.8rem;
+}
+
+@keyframes subject-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subject-dialog[open] {
+    animation: none;
+  }
+
+  .assignment-dialog .assignment-reminder-count-option,
+  .assignment-task-type-option,
+  .assignment-dialog .assignment-reminder-presets button,
+  .assignment-dialog .subject-dialog-actions button,
+  .subject-card,
+  .subject-upload,
+  .subject-dialog-actions button,
+  .subject-card-actions,
+  .subject-card-main,
+  .subject-action-button,
+  .start-action > .assignment-action-button,
+  .start-action > .assignment-start-button {
+    transition: none;
+  }
+
+  .subject-card:hover,
+  .subject-card:focus-within,
+  .assignment-dialog .assignment-reminder-presets button:hover,
+  .subject-action-button:hover,
+  .subject-action-button:active,
+  .start-action > .assignment-action-button:hover,
+  .start-action > .assignment-action-button:active,
+  .start-action > .assignment-start-button:hover,
+  .start-action > .assignment-start-button:active,
+  .assignment-dialog .subject-dialog-actions button:hover {
+    transform: none;
+  }
+
+  .subject-action-button:active,
+  .assignment-dialog .subject-dialog-actions button:active {
+    transform: none;
+  }
+}
+
+@media (max-width: 34rem) {
+  .assignment-dialog {
+    inline-size: calc(100dvw - 1rem);
+    max-block-size: 94dvh;
+  }
+
+  .assignment-dialog .subject-dialog-form {
+    gap: 0.7rem;
+  }
+
+  .assignment-dialog .subject-field:not([hidden]):not(.assignment-reminder-slot) {
+    padding: 0.8rem;
+  }
+}
+
+@media (max-width: 32rem) {
+  .subject-dialog-form {
+    padding: 1.15rem;
+  }
+
+  .profile-details > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+
+  .subject-dialog-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .assignment-dialog .subject-dialog-form {
+    padding: 1rem;
+  }
+
+  .assignment-dialog .subject-dialog-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* At narrower viewport sizes, use the same links as a compact top nav. */
+@media (max-width: 64rem) {
+  #sidebar.container,
+  #sidebar.container-toggle-hide {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    justify-items: stretch;
+  }
+
+  .collapsible-bar {
+    position: static;
+    block-size: auto;
+    min-block-size: 0;
+    overflow: visible;
+  }
+
+  .title-app-hac {
+    align-items: stretch;
+    inline-size: 100%;
+    box-sizing: border-box;
+    gap: 0.5rem;
+    /* padding: 0.75rem 1rem; */
+  }
+
+  .title-app-hac {
+    padding: 0 1rem;
+  }
+
+  .collapsible-bar .hamburger {
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .sidebar-toggle {
+    display: inline-flex;
+    anchor-name: --sidebar-menu-trigger;
+  }
+
+  .hamburger > div,
+  .hamburger > div.hide-hamburger-menu {
+    max-inline-size: 220px;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+
+  .collapsible-bar .home-assTask-calender[popover] {
+    position: fixed;
+    inset: auto;
+    inset-block-start: 4.5rem;
+    inset-block-start: anchor(--sidebar-menu-trigger bottom);
+    inset-inline-end: 1rem;
+    inline-size: min(22rem, calc(100dvw - 2rem));
+    max-inline-size: calc(100dvw - 2rem);
+    block-size: fit-content;
+    max-block-size: calc(100dvh - 6rem);
+    overflow: auto;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0.5rem;
+    border: var(--status-content-border);
+    border-radius: 10px;
+    background-color: var(--colapsibleBar-color);
+    box-shadow: none;
+    color: inherit;
+  }
+
+  .collapsible-bar .home-assTask-calender[popover]:not(:popover-open) {
+    display: none;
+  }
+
+  .collapsible-bar .home-assTask-calender[popover]:popover-open {
+    display: flex;
+  }
+
+  .home-assTask-calender > .sidebar-link {
+    flex: 0 0 auto;
+    min-inline-size: 0;
+  }
+
+  .home-assTask-calender div {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    block-size: auto;
+    inline-size: 100%;
+    box-sizing: border-box;
+    padding: 0.75rem;
+  }
+
+  .container-toggle-hide .home-assTask-calender div {
+    gap: 0.75rem;
+  }
+
+  .home-assTask-calender p,
+  .home-assTask-calender p.hide-hamburger-menu {
+    max-inline-size: none;
+    overflow: visible;
+    white-space: normal;
+    text-align: start;
+    font-size: 0.9rem;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+
+  .dashboard-container {
+    padding: 1.25rem 1rem;
+  }
+
+  .dashboard-header {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .add-buttons {
+    flex-wrap: wrap;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats div {
+    padding: 1rem;
+  }
+
+  .info-status,
+  .sub-img-tAss-ins-due {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .logo-status {
+    gap: 1rem;
+  }
+}
+
+/* Stana click feedback is attached only to Add Subject and assignment action controls. */
+.stana-click-effect {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+.stana-click-effect__helper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 80px;
+  height: 80px;
+  margin: -40px 0 0 -40px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stana-click-effect__helper svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stana-click-effect__helper line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.stana-click-effect__ring {
+  transform-origin: 50% 50%;
+  transition: transform 400ms ease-in-out;
+}
+
+.stana-click-effect.is-stana-clicking .stana-click-effect__helper {
+  animation: stana-helper-fade 400ms ease-in forwards;
+}
+
+.stana-click-effect.is-stana-clicking .stana-click-effect__ring {
+  transform: scale(3);
+}
+
+@keyframes stana-helper-fade {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stana-click-effect__helper {
+    animation: none;
+  }
+
+  .stana-click-effect__ring {
+    transform: none;
+    transition: none;
+  }
+}

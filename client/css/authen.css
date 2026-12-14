@@ -1,0 +1,276 @@
+:root {
+  color-scheme: light;
+  --bg-page: #f9fafb;
+  --bg-card: #ffffff;
+  --bg-input: #f8f9fa;
+  --text-primary: #2c3e50;
+  --text-muted: #6b7280;
+  --border: #e0e0ee;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --error: #dc2626;
+  --success: #16a34a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  --wave-one-x: 20vw;
+  --wave-one-y: 23vh;
+  --wave-two-x: 80vw;
+  --wave-two-y: 77vh;
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  cursor: url("../images/cursor-spark.svg") 4 3, auto;
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+body::before,
+body::after {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 0;
+  inline-size: clamp(48rem, 135vw, 110rem);
+  block-size: clamp(28rem, 72vh, 52rem);
+  content: "";
+  pointer-events: none;
+  opacity: 0.85;
+  background-image: url("../images/auth-wave.svg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  will-change: transform;
+}
+
+body::before {
+  transform: translate3d(var(--wave-one-x), var(--wave-one-y), 0)
+    translate(-50%, -50%) rotate(-6deg);
+  animation: auth-wave-drift-one 32s ease-in-out infinite alternate;
+}
+
+body::after {
+  transform: translate3d(var(--wave-two-x), var(--wave-two-y), 0)
+    translate(-50%, -50%) scaleX(-1) rotate(5deg);
+  animation: auth-wave-drift-two 41s ease-in-out infinite alternate-reverse;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow:
+    0 1.5rem 3.5rem rgb(44 62 80 / 10%),
+    0 0.25rem 1rem rgb(37 99 235 / 5%);
+  animation: auth-card-enter 520ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+}
+
+.subtitle {
+  margin: 0 0 1.5rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.password-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 1rem;
+  cursor: text;
+  transition: border-color 0.15s ease;
+}
+
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Highlights invalid fields only AFTER the user interacts with them */
+input:user-invalid {
+  border-color: var(--error);
+}
+
+.password-box input {
+  padding-right: 4.25rem;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.error-text {
+  min-height: 1.1em;
+  font-size: 0.82rem;
+  color: var(--error);
+}
+
+.btn-primary {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 0.25rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0.45rem 1rem rgb(37 99 235 / 18%);
+  transition:
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 0.65rem 1.25rem rgb(37 99 235 / 24%);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.status-banner {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--success);
+}
+
+.switch-page {
+  margin: 1.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.switch-page a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.switch-page a:hover {
+  text-decoration: underline;
+}
+
+button,
+a {
+  cursor: url("../images/cursor-spark.svg") 4 3, pointer;
+}
+
+@keyframes auth-wave-drift-one {
+  from {
+    translate: -1.25rem -0.5rem;
+    scale: 1 1;
+    opacity: 0.68;
+  }
+  to {
+    translate: 1.25rem 0.75rem;
+    scale: 1.035 1.025;
+    opacity: 0.88;
+  }
+}
+
+@keyframes auth-wave-drift-two {
+  from {
+    translate: 1.5rem 0.75rem;
+    scale: 1.025 1;
+    opacity: 0.78;
+  }
+  to {
+    translate: -1.5rem -0.75rem;
+    scale: 0.985 1.04;
+    opacity: 0.62;
+  }
+}
+
+@keyframes auth-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .card {
+    animation: none;
+  }
+
+  body::before {
+    transform: translate3d(20vw, 23vh, 0) translate(-50%, -50%) rotate(-6deg);
+  }
+
+  body::after {
+    transform: translate3d(80vw, 77vh, 0)
+      translate(-50%, -50%) scaleX(-1) rotate(5deg);
+  }
+
+  body::before,
+  body::after {
+    will-change: auto;
+  }
+
+  .btn-primary {
+    transition: none;
+  }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up for Noffy</title>
+    <link rel="stylesheet" href="./css/authen.css" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/AssNofifLogo.png">
+</head>
+
+<body>
+    <main class="card">
+        <h1>Create an account</h1>
+        <p class="subtitle">Get started with your free account.</p>
+
+        <form data-auth-form="signup" novalidate>
+            <div class="field">
+                <label for="signup-name">Full Name</label>
+                <input id="signup-name" name="name" type="text" autocomplete="name" enterkeyhint="next" required
+                    pattern="(?=.*\p{L})[\p{L}\p{M} .’'-]+" />
+                <span class="error-text" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+                <label for="signup-email">Email</label>
+                <input id="signup-email" name="email" type="email" autocomplete="email" spellcheck="false"
+                    enterkeyhint="next" required />
+                <span class="error-text" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+                <label for="signup-password">Create Password</label>
+                <span id="signup-password-hint">At least 12 characters, including an uppercase letter, a lowercase letter, a number, and a special character.</span>
+                <div class="password-box">
+                    <input id="signup-password" name="password" type="password" autocomplete="new-password"
+                        minlength="12" pattern="(?=.*\p{Lu})(?=.*\p{Ll})(?=.*\p{N})(?=.*[^\p{L}\p{N}\s])[\s\S]{12,}"
+                        aria-describedby="signup-password-hint" enterkeyhint="done" required />
+                    <button type="button" class="toggle-password" aria-pressed="false" aria-label="Show password">
+                        Show
+                    </button>
+                </div>
+                <span class="error-text" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn-primary">Create Account</button>
+        </form>
+
+        <p class="status-banner" role="status"></p>
+
+        <p class="switch-page">
+            Already have an account? <a href="login.html">Sign in</a>
+        </p>
+    </main>
+
+    <script src="./js/api-config.js" defer></script>
+    <script src="./js/authen.js" defer></script>
+</body>
+
+</html>
